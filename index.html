@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Davda portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a React Native mobile developer, listing experience, skills, education and shipped iOS and Android projects with store and code links. It opens with drawn iOS and Android phones showing React Native code beside the name and headline, on an aluminium grey ground with orange accents. Also known as a developer portfolio, personal site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#101114,#ecedef);--mute:light-dark(#555a61,#a3a8af);--line:light-dark(#d2d4d8,#2c2f33);--acc:#ff4f00;--acc2:light-dark(#c73d00,#ff7a3d);--deep:#141517}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
+nav b{font-weight:600;margin-right:auto;white-space:nowrap}
+nav .scroll{display:flex;gap:4px}
+nav .scroll a{text-decoration:none;color:var(--mute);padding:10px 10px;border-radius:8px;white-space:nowrap}
+nav .scroll a:hover{color:var(--ink);background:var(--line)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.role{color:var(--acc2);font-weight:600;font-size:17px;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em;margin-bottom:22px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:500 16px Geist,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,48px);margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{display:grid}
+.facts strong{font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1.1}
+.facts span{color:var(--mute);font-size:15px}
+
+.stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+.stage svg{width:100%;max-width:460px;height:auto;display:block}
+
+.dark{background:var(--deep);color:#ecedef}
+.dark .mute{color:#a3a8af}
+.exp{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding-block:32px;border-top:1px solid #2c2f33}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{color:#a3a8af;font-size:15px}
+.job .co{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:4px}
+.job .now{display:inline-block;margin-top:8px;font-size:13px;color:#fff;background:var(--acc);padding:2px 10px;border-radius:999px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px;max-width:70ch}
+.job li::marker{color:var(--acc)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.proj.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.badge{display:inline-block;font-size:13px;font-weight:500;padding:3px 12px;border-radius:999px;border:1.5px dashed var(--acc);color:var(--acc2);margin-left:8px;vertical-align:middle}
+.proj .kind{color:var(--acc2);font-size:14px;font-weight:600}
+.proj .stat{font-size:clamp(40px,5vw,60px);font-weight:600;line-height:1;color:var(--acc)}
+.proj .stat small{display:block;font-size:15px;color:var(--mute);font-weight:500;margin-top:6px}
+.proj ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mute);font-size:15.5px}
+.proj ul li::marker{color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{background:var(--acc);color:#fff}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:28px 40px}
+.skills h3{font-size:16px;color:var(--mute);font-weight:500;margin-bottom:10px}
+.skills .tags li{font-size:14.5px;background:var(--card)}
+
+.edu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.edu .cg{font-size:clamp(44px,6vw,72px);font-weight:600;line-height:1;color:var(--acc)}
+.edu .cg small{display:block;font-size:15px;color:var(--mute);font-weight:500;text-align:right;margin-top:4px}
+
+.contact{background:var(--acc);color:#fff}
+.contact h2{font-size:clamp(34px,5vw,56px);max-width:16ch}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.pri{background:#fff;color:var(--deep);border-color:#fff}
+.contact .addr{font-size:clamp(18px,2vw,22px);margin:6px 0 22px;opacity:.95}
+#msg{min-height:1.6em;margin-top:12px;font-size:15px}
+footer{background:var(--deep);color:#a3a8af;font-size:14px;padding:22px max(5vw,16px)}
+
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;order:-1}.stage svg{max-width:300px}.proj.feat{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:560px){nav .scroll{display:none}.edu{grid-template-columns:minmax(0,1fr)}.edu .cg small{text-align:left}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Dhruv Davda</b><div class="scroll"><a href="#work">Projects</a><a href="#personal">Personal</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="role">React Native developer for iOS and Android</div>
+      <h1>Dhruv Davda</h1>
+      <p class="lede">I build production mobile apps with React Native and TypeScript, from real-time data, payments and offline storage to AI features with OpenAI and Gemini. Based in Ahmedabad, Gujarat.</p>
+      <div class="btns">
+        <a class="btn pri" href="#work">See my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/dhruv-davda-a82218238/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+      <div class="facts">
+        <div><strong>4 years</strong><span>building mobile apps</span></div>
+        <div><strong>iOS + Android</strong><span>from one React Native codebase</span></div>
+        <div><strong>8</strong><span>apps across finance, health, commerce and more</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 460 560" role="img">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d42"/><stop offset="1" stop-color="#16171a"/></linearGradient>
+          <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd2d6"/><stop offset="1" stop-color="#a9adb3"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1f23"/><stop offset="1" stop-color="#111214"/></linearGradient>
+          <clipPath id="clipA"><rect x="128" y="54" width="232" height="460" rx="30"/></clipPath>
+        </defs>
+        <ellipse cx="250" cy="540" rx="170" ry="14" fill="#000" opacity=".14"/>
+        <!-- back phone: Android -->
+        <g transform="rotate(-12 150 300)">
+          <rect x="34" y="70" width="210" height="420" rx="26" fill="url(#back)"/>
+          <rect x="44" y="80" width="190" height="400" rx="18" fill="#f6f7f8"/>
+          <circle cx="139" cy="94" r="5" fill="#141517"/>
+          <rect x="60" y="120" width="158" height="74" rx="14" fill="#ff4f00"/>
+          <rect x="74" y="138" width="80" height="10" rx="5" fill="#fff"/><rect x="74" y="156" width="110" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="74" y="172" width="60" height="8" rx="4" fill="#fff" opacity=".6"/>
+          <rect x="60" y="208" width="74" height="74" rx="14" fill="#e2e4e7"/><rect x="144" y="208" width="74" height="74" rx="14" fill="#e2e4e7"/>
+          <rect x="60" y="296" width="158" height="14" rx="7" fill="#d2d4d8"/><rect x="60" y="320" width="120" height="14" rx="7" fill="#d2d4d8"/>
+          <rect x="60" y="440" width="158" height="22" rx="11" fill="#e2e4e7"/>
+          <text x="139" y="455" text-anchor="middle" font-family="Geist,system-ui,sans-serif" font-size="11" fill="#555a61">Android</text>
+        </g>
+        <!-- front phone: iOS with code -->
+        <rect x="114" y="40" width="260" height="488" rx="42" fill="url(#body)"/>
+        <rect x="116" y="42" width="256" height="484" rx="40" fill="none" stroke="#5a5e64" stroke-width="1.5"/>
+        <g clip-path="url(#clipA)">
+          <rect x="128" y="54" width="232" height="460" fill="url(#scr)"/>
+          <rect x="208" y="64" width="72" height="20" rx="10" fill="#000"/>
+          <!-- atom -->
+          <g transform="translate(244 178)" fill="none" stroke="#ff4f00" stroke-width="4">
+            <ellipse rx="70" ry="26"/>
+            <ellipse rx="70" ry="26" transform="rotate(60)"/>
+            <ellipse rx="70" ry="26" transform="rotate(-60)"/>
+            <circle r="10" fill="#ff4f00" stroke="none"/>
+          </g>
+          <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12.5">
+            <text x="148" y="304" fill="#8a9099">const</text><text x="190" y="304" fill="#fff">App</text><text x="218" y="304" fill="#8a9099">= () =&gt; (</text>
+            <text x="160" y="328" fill="#ff7a3d">&lt;View&gt;</text>
+            <text x="172" y="352" fill="#ff7a3d">&lt;Text&gt;</text><text x="216" y="352" fill="#fff">Hello</text><text x="254" y="352" fill="#ff7a3d">&lt;/Text&gt;</text>
+            <text x="172" y="376" fill="#ff7a3d">&lt;Button</text><text x="230" y="376" fill="#cfd2d6">onPress</text>
+            <text x="184" y="400" fill="#cfd2d6">={pay}</text><text x="232" y="400" fill="#ff7a3d">/&gt;</text>
+            <text x="160" y="424" fill="#ff7a3d">&lt;/View&gt;</text>
+            <text x="148" y="448" fill="#8a9099">);</text>
+          </g>
+          <rect x="148" y="472" width="192" height="24" rx="12" fill="#2a2d31"/>
+          <text x="244" y="488" text-anchor="middle" font-family="Geist,system-ui,sans-serif" font-size="11" fill="#cfd2d6">iOS</text>
+        </g>
+        <path d="M156 42 H334" stroke="#7a7f86" stroke-width="2" stroke-linecap="round"/>
+        <g font-family="Geist,system-ui,sans-serif" font-size="13" font-weight="500">
+          <rect x="304" y="250" width="138" height="40" rx="20" fill="#141517"/><circle cx="326" cy="270" r="6" fill="#ff4f00"/><text x="340" y="275" fill="#fff">TypeScript</text>
+          <rect x="20" y="420" width="150" height="40" rx="20" fill="#fff" stroke="#d2d4d8"/><circle cx="42" cy="440" r="6" fill="#ff4f00"/><text x="56" y="445" fill="#141517">One codebase</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="personal" style="padding-top:0">
+  <div class="wrap">
+    <h2>Personal project</h2>
+    <div class="grid" id="side"></div>
+  </div>
+</section>
+
+<section class="band dark" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="exp" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills and tools</h2>
+    <div class="skills" id="skillList"></div>
+  </div>
+</section>
+
+<section class="band" id="education" style="padding-top:0">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <h3 style="font-size:clamp(21px,2.4vw,28px);margin-bottom:8px">Bachelor of Computer Science and Engineering</h3>
+        <p class="mute" style="color:var(--mute);margin:0">Gyanmanjari Institute of Technology (GTU), Bhavnagar · 2019 to 2023</p>
+      </div>
+      <div class="cg">8.43<small>CGPA</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build your next mobile app.</h2>
+    <p class="addr">davda7dhruv@gmail.com</p>
+    <div class="row">
+      <button class="btn pri" id="copyMail" type="button">Copy email</button>
+      <a class="btn" href="mailto:davda7dhruv@gmail.com">Send an email</a>
+      <a class="btn" href="https://www.linkedin.com/in/dhruv-davda-a82218238/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div id="msg" role="status"></div>
+  </div>
+</section>
+
+<footer>Dhruv Davda · React Native developer · Ahmedabad, Gujarat</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Add a link by giving it a label and url, e.g. {label:'Play Store',url:'https://...'}
+const projects=[
+  {name:'Spendable',kind:'Finance app',feat:true,stat:'20K+',statLabel:'active users',
+   stack:['React Native','Firebase','Realm','AWS S3','Plaid API','OpenAI','Google Gemini'],
+   pts:['Cross-platform app for income, expenses, recurring transactions and budgets.','Plaid API for secure bank account linking and automatic transaction sync.','AI features: voice input, OCR and SMS-based transaction detection with OpenAI and Gemini.','Firebase Auth, Realtime Database, Crashlytics and Remote Config, with AWS S3 for data.','Subscriptions and multi-language support for users across markets.'],
+   links:[{label:'Google Play',url:'https://play.google.com/store/apps/details?id=com.atharva.expensetracker&hl=en_IN'},{label:'App Store',url:'https://apps.apple.com/in/app/money-manager-expense-budget/id6449970262'}]},
+  {name:'CoudPouss',kind:'Local services marketplace',
+   stack:['iOS','Android','Real-time chat','Location radius search'],
+   intro:'One marketplace that brings people who need help together with trusted local service providers, from tiling and furniture repair to tutoring, childcare and IT support.',
+   pts:['Seekers set their own price proposal, pick a date and time, and receive matching offers.','Real-time booking tracking from request placed to offer accepted and service started, with in-app chat.','A dashboard to compare open proposals, responses and past bookings.','CoudPouss Pro for providers: find requests within a 10 to 300 km radius, send tailored offers and manage pending, active and completed jobs.'],
+   links:[{label:'Google Play',url:'https://play.google.com/store/apps/details?id=com.coudpouss&hl=en_EN'},{label:'App Store',url:'https://apps.apple.com/in/app/coudpouss/id6775479471'}]},
+  {name:'Mosho Cart',kind:'E-commerce app',
+   stack:['Android','Shopify'],
+   pts:['Lets merchants start, manage and grow an online store from their phone.','Shoppers browse, search, filter and wishlist products, then check out and track orders.','Account and address management, with access to store apps, themes and appearance settings.'],
+   links:[{label:'Google Play',url:'https://play.google.com/store/apps/details?id=com.moshocart.atharvasystem&hl=en_IN'},{label:'App Store',url:'https://apps.apple.com/in/app/mosho-cart/id1640443975'}]},
+  {name:'At Home Healthcare',kind:'Healthcare service management',
+   stack:['React Native','Firebase','REST APIs','DocuSign'],
+   pts:['Connects doctors, healthcare providers and patients for services and appointments.','Role-based login, patient management and service request workflows.','DocuSign with deep linking for electronic document signing.','Push notifications with FCM; published on Google Play and the App Store.'],
+   links:[]},
+  {name:'Logan',kind:'iGaming app',
+   stack:['React Native','Firebase','REST APIs'],
+   pts:['Online casino and sportsbook experiences on Android and iOS.','REST APIs for casino, sportsbook, user management and transactions.','Firebase authentication, notifications and real-time data.'],
+   links:[]},
+  {name:'SeeU',kind:'Social and dating app',
+   stack:['React Native','Maps','Real-time chat'],
+   pts:['Profiles, matching and discovery by location and personality.','Map of nearby matches, real-time chat and notifications.','UI, API integration, performance work and bug fixing.'],
+   links:[]},
+  {name:'Scan Pickups',kind:'Barcode scanning and logistics',
+   stack:['React Native','REST APIs','SQLite'],
+   pts:['Barcode scanning with both wired and wireless scanners.','SQLite offline storage so work continues without a network.','Tuned for fast scanning in real-world use.'],
+   links:[]},
+  {name:'SunraySystem',kind:'Inventory app on Odoo',
+   stack:['Android','REST API','Odoo'],
+   pts:['Android apps integrated with the Odoo business management system.','REST APIs with secure token-based authentication.','Stock tracking, inventory updates and product management.'],
+   links:[]}
+];
+
+const side=[
+  {name:'PrepLoop',kind:'Interview prep app',feat:true,badge:'In development',stat:'70+',statLabel:'flashcards across 4 tracks',
+   intro:'A mobile app for interview prep in short daily sessions: learn something new, revise older topics and take quick quizzes.',
+   stack:['React Native (Expo)','TypeScript','Cloudflare Workers','Google Gemini API'],
+   pts:['Flashcards across Frontend, Backend, BE Basics and Behavioural tracks, covering React, React Native, Node, MongoDB, Docker, Redis, SQL and system design.','Quizzes, progress tracking and a progress ring.','JD prep: paste a job description or screenshot to get ranked skills, about 10 tailored questions and a 30 or 60 minute cram plan, using Gemini through a Cloudflare Worker with an offline matching fallback.','Mochi, a guide character with 12 expressions.','Soft pastel and dark themes, confetti, haptics and smooth animations.','Hands-free voice mode in progress, for practising with headphones.','Offline-first and built to run at near-zero cost.'],
+   note:'Not live yet. The code is in a private GitHub repo.',
+   links:[]}
+];
+const tags=a=>'<ul class="tags">'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+const links=a=>a.length?'<div class="links">'+a.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>').join('')+'</div>':'';
+
+const card=p=>p.feat?
+  '<article class="proj feat"><div style="display:grid;gap:14px"><div class="kind">'+esc(p.kind)+'</div><h3 style="font-size:clamp(26px,3vw,34px)">'+esc(p.name)+(p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'')+'</h3>'+(p.intro?'<p style="margin:0">'+esc(p.intro)+'</p>':'')+'<ul>'+p.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div style="display:grid;gap:18px"><div class="stat">'+esc(p.stat)+'<small>'+esc(p.statLabel)+'</small></div>'+tags(p.stack)+links(p.links)+(p.note?'<p style="margin:0;color:var(--mute);font-size:15px">'+esc(p.note)+'</p>':'')+'</div></article>'
+ :'<article class="proj"><div class="kind">'+esc(p.kind)+'</div><h3>'+esc(p.name)+'</h3>'+(p.intro?'<p style="margin:0">'+esc(p.intro)+'</p>':'')+'<ul>'+p.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+tags(p.stack)+links(p.links)+'</article>';
+document.getElementById('projects').innerHTML=projects.map(card).join('');
+document.getElementById('side').innerHTML=side.map(card).join('');
+
+const jobs=[
+  {co:'Prometteur Solutions Pvt. Ltd.',title:'SDE III',when:'Mar 2026 to present',now:true,
+   pts:['Build and maintain production React Native apps for Android and iOS in TypeScript and JavaScript.','Implement complex workflows, reusable components, state management and real-time features.','Integrate Firebase, Google Maps, payment gateways, AWS S3, push notifications and document signing.','Debug, unit test and optimise performance, and support releases in production.']},
+  {co:'Atharva Systems',title:'React Native Developer',when:'Sep 2022 to Mar 2026',
+   pts:['Designed, built and maintained cross-platform apps with React Native, JavaScript and TypeScript.','Built reusable UI components with Redux and Context API for scalable apps.','Integrated Firebase Auth, Firestore, Realtime Database, Crashlytics and Remote Config.','Integrated Razorpay, AWS S3, Google Maps, barcode and QR scanners and REST APIs.','Shipped AI features with ChatGPT and Google Gemini.','Built wired and wireless barcode scanner support on Android and iOS.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>'<div class="job"><div><div class="co">'+esc(j.co)+'</div><div>'+esc(j.title)+'</div><div class="when">'+esc(j.when)+'</div>'+(j.now?'<span class="now">Current role</span>':'')+'</div><ul>'+j.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+
+const skills=[
+  ['Mobile','React Native','React Native CLI','Expo','iOS','Android','Performance optimisation'],
+  ['Languages','TypeScript','JavaScript (ES6+)'],
+  ['State','Redux','Context API'],
+  ['Backend and data','Node.js','REST APIs','Firebase Auth','Firestore','Realtime Database','Cloud Functions'],
+  ['Real-time','WebSocket','Socket.IO','Data sync'],
+  ['Storage','SQLite','Realm','AsyncStorage','AWS S3'],
+  ['Integrations','Plaid','Google Maps','Razorpay','FCM push','Barcode and QR','Deep linking','In-app purchases'],
+  ['AI','OpenAI API','ChatGPT API','Google Gemini API'],
+  ['Tools','Git','GitHub','Bitbucket','Android Studio','Xcode','Postman']
+];
+document.getElementById('skillList').innerHTML=skills.map(([h,...t])=>'<div><h3>'+esc(h)+'</h3>'+tags(t)+'</div>').join('');
+
+const msg=document.getElementById('msg');
+document.getElementById('copyMail').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('davda7dhruv@gmail.com');msg.textContent='Email address copied.'}
+  catch(e){msg.textContent='Copy was blocked. The address is davda7dhruv@gmail.com.'}
+});
+}
+</script>
+</body>
+</html>
