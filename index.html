@@ -277,15 +277,14 @@ const projects=[
 ];
 
 const side=[
-  {name:'PrepLoop',kind:'Interview prep app',feat:true,badge:'In development',stat:'70+',statLabel:'flashcards across 4 tracks',
+  {name:'PrepLoop',img:'preploop',n:6,noIcon:true,kind:'Interview prep app',feat:true,stat:'70+',statLabel:'flashcards across 4 tracks',
    intro:'A mobile app for interview prep in short daily sessions: learn something new, revise older topics and take quick quizzes.',
    stack:['React Native (Expo)','TypeScript','Cloudflare Workers','Google Gemini API'],
-   pts:['Flashcards across Frontend, Backend, BE Basics and Behavioural tracks, covering React, React Native, Node, MongoDB, Docker, Redis, SQL and system design.','Quizzes, progress tracking and a progress ring.','JD prep: paste a job description or screenshot to get ranked skills, about 10 tailored questions and a 30 or 60 minute cram plan, using Gemini through a Cloudflare Worker with an offline matching fallback.','Mochi, a guide character with 12 expressions.','Soft pastel and dark themes, confetti, haptics and smooth animations.','Hands-free voice mode in progress, for practising with headphones.','Offline-first and built to run at near-zero cost.'],
-   note:'Not live yet. The code is in a private GitHub repo.',
+   pts:['Flashcards across Frontend, Backend, BE Basics and Behavioural tracks, covering React, React Native, Node, MongoDB, Docker, Redis, SQL and system design.','Quizzes, progress tracking and a progress ring.','JD prep: paste a job description or screenshot to get ranked skills, about 10 tailored questions and a 30 or 60 minute cram plan, using Gemini through a Cloudflare Worker with an offline matching fallback.','Mochi, a guide character with 12 expressions.','Soft pastel and dark themes, confetti, haptics and smooth animations.','Hands-free voice mode for practising with headphones.','Offline-first and built to run at near-zero cost.'],
    links:[]}
 ];
-const head=(p,big)=>{const t='<div><div class="kind">'+esc(p.kind)+'</div><h3'+(big?' style="font-size:clamp(26px,3vw,34px)"':'')+'>'+esc(p.name)+(p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'')+'</h3></div>';return p.img?'<div class="ph"><img src="img/'+p.img+'-icon.jpg" alt="'+esc(p.name)+' app icon" width="56" height="56">'+t+'</div>':t};
-const shots=p=>p.img?'<div class="shots" aria-label="'+esc(p.name)+' screenshots">'+[1,2,3,4].map(i=>'<img src="img/'+p.img+'-'+i+'.jpg" alt="'+esc(p.name)+' screenshot '+i+'" loading="lazy" width="390" height="844">').join('')+'</div>':'';
+const head=(p,big)=>{const t='<div><div class="kind">'+esc(p.kind)+'</div><h3'+(big?' style="font-size:clamp(26px,3vw,34px)"':'')+'>'+esc(p.name)+(p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'')+'</h3></div>';return p.img&&!p.noIcon?'<div class="ph"><img src="img/'+p.img+'-icon.jpg" alt="'+esc(p.name)+' app icon" width="56" height="56">'+t+'</div>':t};
+const shots=p=>p.img?'<div class="shots" aria-label="'+esc(p.name)+' screenshots">'+Array.from({length:p.n||4},(_,i)=>i+1).map(i=>'<img src="img/'+p.img+'-'+i+'.jpg" alt="'+esc(p.name)+' screenshot '+i+'" loading="lazy" width="390" height="844">').join('')+'</div>':'';
 const tags=a=>'<ul class="tags">'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
 const links=a=>a.length?'<div class="links">'+a.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>').join('')+'</div>':'';
 
